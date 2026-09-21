@@ -9,6 +9,7 @@ QtObject {
     readonly property color accent: "#89b4fa"
     readonly property color border: "#313244"
     readonly property color clock: "#a6e3a1"
+    readonly property color peach: "#fab387"
     readonly property string globalFont: "JetBrainsMono Nerd Font Propo"
 
     // Helper to resolve application icons with normalization and fallback

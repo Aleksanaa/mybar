@@ -1040,7 +1040,15 @@ ShellRoot {
                         id: clockDetailPopup
                         target: clockCapsule
                         active: panel.currentPopup === clockDetailPopup
-                        MyCalendar {}
+
+                        // Reopening the popup always lands on the current month.
+                        onActiveChanged: if (clockDetailPopup.active)
+                            calendar.backToToday()
+
+                        MyCalendar {
+                            id: calendar
+                            width: parent.width
+                        }
                     }
                 }
 
