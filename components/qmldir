@@ -16,3 +16,13 @@ NotificationPopup 1.0 NotificationPopup.qml
 NotificationPanel 1.0 NotificationPanel.qml
 NotificationItem 1.0 NotificationItem.qml
 NotificationGroup 1.0 NotificationGroup.qml
+AppMenuButton 1.0 AppMenuButton.qml
+WorkspaceStrip 1.0 WorkspaceStrip.qml
+QuickActions 1.0 QuickActions.qml
+MonitorCapsule 1.0 MonitorCapsule.qml
+NetworkCapsule 1.0 NetworkCapsule.qml
+NotificationCapsule 1.0 NotificationCapsule.qml
+BatteryCapsule 1.0 BatteryCapsule.qml
+AdjustCapsule 1.0 AdjustCapsule.qml
+TrayCapsule 1.0 TrayCapsule.qml
+ClockCapsule 1.0 ClockCapsule.qml

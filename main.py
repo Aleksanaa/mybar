@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 
-import sys
 import asyncio
 import json
+import sys
 import threading
 
 from src.actions import ACTION_HANDLERS

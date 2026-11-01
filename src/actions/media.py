@@ -1,3 +1,4 @@
+import asyncio
 import sys
 
 import dbus
@@ -27,8 +28,6 @@ def _mpris_action_blocking(bus_name, action):
 @action_handler("mpris_action")
 async def mpris_action(data, writer):
     """Handles MPRIS player actions."""
-    import asyncio
-
     bus_name = data.get("bus_name")
     action = data.get("action_type")
     if bus_name and action:

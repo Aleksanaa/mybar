@@ -1,7 +1,8 @@
 """Thread workers and long-running monitors started by the application."""
 
 # Importing these modules registers their @long_running_task functions.
-from . import (  # noqa: F401
+# Keep this order: tasks start in registration order.
+from . import (  # noqa: F401,I001
     audio_visualizer,
     net_monitor,
     system_monitor,

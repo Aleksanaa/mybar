@@ -1,4 +1,3 @@
-import asyncio
 import sys
 
 from pulsectl_asyncio import PulseAsync

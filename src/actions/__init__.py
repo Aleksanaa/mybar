@@ -1,6 +1,5 @@
 """Action handlers, grouped by the subsystem they control."""
 
-from .registry import ACTION_HANDLERS
 from . import (  # noqa: F401
     audio,
     brightness,
@@ -10,5 +9,6 @@ from . import (  # noqa: F401
     visualizer,
     windows,
 )
+from .registry import ACTION_HANDLERS
 
 __all__ = ["ACTION_HANDLERS"]
