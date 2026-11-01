@@ -7,6 +7,7 @@ Column {
     id: workspaceStripRoot
 
     property var workspaces: []
+    property int revision: 0
     property var currentPopup: null
 
     signal actionRequested(var event)
@@ -50,7 +51,10 @@ Column {
     spacing: 4
 
     Repeater {
-        model: workspaceStripRoot.workspaceList(workspaceStripRoot.workspaces)
+        model: {
+            workspaceStripRoot.revision;
+            return workspaceStripRoot.workspaceList(workspaceStripRoot.workspaces);
+        }
         delegate: MyCapsule {
             id: wsCapsule
             height: modelData.is_focused ? 32 : 20

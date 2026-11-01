@@ -17,6 +17,10 @@ ShellRoot {
     property real lastVolume: 0.5
     property string lastVolumeApprox: ""
 
+    // Incremented after every stats update so child components can invalidate
+    // bindings even when a nested object was mutated in place.
+    property int statsRevision: 0
+
     property var sysStats: ({
             "cpu": 0.01,
             "cpus": [],
@@ -100,6 +104,7 @@ ShellRoot {
 
         // Force trigger UI update signal
         root.sysStatsChanged();
+        root.statsRevision++;
     }
 
     Process {
@@ -265,6 +270,7 @@ ShellRoot {
 
                 WorkspaceStrip {
                     workspaces: root.sysStats.workspaces
+                    revision: root.statsRevision
                     currentPopup: panel.currentPopup
                     onActionRequested: event => root.writeOutput(event)
                     onPopupRequested: popup => panel.currentPopup = popup
