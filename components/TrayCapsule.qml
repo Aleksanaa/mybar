@@ -9,7 +9,7 @@ MyCapsule {
 
     signal menuRequested(var menuHandle, var target)
 
-    implicitHeight: Math.max(trayColumn.implicitHeight + 8, 10)
+    implicitHeight: Math.max(trayColumn.implicitHeight + Theme.gapLarge, 10)
 
     Column {
         id: trayColumn
@@ -18,14 +18,14 @@ MyCapsule {
             model: SystemTray.items
 
             delegate: MouseArea {
-                implicitWidth: 20
-                implicitHeight: 20
+                implicitWidth: Theme.iconBase
+                implicitHeight: Theme.iconBase
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                 visible: modelData.status !== 0
 
                 IconImage {
-                    implicitWidth: modelData.id.includes("Telegram") ? 16 : 20
-                    implicitHeight: 20
+                    implicitWidth: modelData.id.includes("Telegram") ? Theme.iconCompact : Theme.iconBase
+                    implicitHeight: Theme.iconBase
                     anchors.centerIn: parent
                     source: modelData.icon || Quickshell.iconPath("image-missing")
                     layer.enabled: true

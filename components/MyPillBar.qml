@@ -9,8 +9,8 @@ Item {
     property color backgroundColor: Theme.border
     property int animationDuration: 300
 
-    implicitWidth: vertical ? 6 : 100
-    implicitHeight: vertical ? 100 : 6
+    implicitWidth: vertical ? Theme.pillThickness : 100
+    implicitHeight: vertical ? 100 : Theme.pillThickness
 
     // The visible background track
     Rectangle {

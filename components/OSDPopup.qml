@@ -39,24 +39,24 @@ PanelWindow {
         color: Theme.bg
         border.color: Theme.border
         border.width: 2
-        radius: 8
+        radius: Theme.radiusPopup
         opacity: 0.95
 
         Column {
             anchors.fill: parent
-            anchors.margins: 12
-            spacing: 12
+            anchors.margins: Theme.padding
+            spacing: Theme.padding
 
             Item {
                 width: parent.width
                 height: labelRow.implicitHeight
                 Row {
                     id: labelRow
-                    spacing: 8
+                    spacing: Theme.gapLarge
                     IconImage {
                         anchors.verticalCenter: parent.verticalCenter
                         source: Quickshell.iconPath(osdRoot.type === "brightness" ? `brightness-${osdRoot.approx}-symbolic` : `audio-volume-${osdRoot.approx}-symbolic`)
-                        implicitSize: 20
+                        implicitSize: Theme.iconBase
                         layer.enabled: true
                         layer.effect: ColorOverlay {
                             color: Theme.accent
@@ -66,7 +66,7 @@ PanelWindow {
                         text: (osdRoot.type === "brightness" ? "Brightness" : "Volume") + ":"
                         color: Theme.fg
                         font.family: Theme.globalFont
-                        font.pixelSize: 14
+                        font.pixelSize: Theme.fontSizeMedium
                         font.bold: true
                     }
                 }
@@ -76,7 +76,7 @@ PanelWindow {
                     text: Math.round(osdRoot.value * 100) + "%"
                     color: Theme.fg
                     font.family: Theme.globalFont
-                    font.pixelSize: 14
+                    font.pixelSize: Theme.fontSizeMedium
                     font.bold: true
                 }
             }

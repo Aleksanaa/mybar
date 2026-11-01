@@ -48,7 +48,7 @@ Column {
         return list;
     }
 
-    spacing: 4
+    spacing: Theme.gap
 
     Repeater {
         model: {
@@ -57,14 +57,14 @@ Column {
         }
         delegate: MyCapsule {
             id: wsCapsule
-            height: modelData.is_focused ? 32 : 20
+            height: modelData.is_focused ? Theme.workspaceActive : Theme.workspaceInactive
             border.width: modelData.is_focused ? 2 : 0
             Text {
                 text: modelData.idx
                 anchors.centerIn: parent
                 font.family: Theme.globalFont
                 color: Theme.fg
-                font.pixelSize: 16
+                font.pixelSize: Theme.fontSizeLarge
             }
 
             TapHandler {
@@ -81,7 +81,7 @@ Column {
                 active: workspaceStripRoot.currentPopup === wsPopup
 
                 Column {
-                    spacing: 4
+                    spacing: Theme.gap
                     Text {
                         text: "Workspace " + modelData.idx
                         font.bold: true
@@ -92,15 +92,15 @@ Column {
                     Repeater {
                         model: modelData.windows ? workspaceStripRoot.windowList(modelData.windows) : []
                         delegate: Rectangle {
-                            width: 200
-                            height: 32
+                            width: Theme.menuItemWidth
+                            height: Theme.menuItemHeight
                             color: modelData.is_focused ? Theme.border : "transparent"
-                            radius: 4
+                            radius: Theme.radiusSmall
 
                             Row {
                                 anchors.fill: parent
-                                anchors.margins: 4
-                                spacing: 4
+                                anchors.margins: Theme.gap
+                                spacing: Theme.gap
 
                                 // Focus area: Icon and Title
                                 Item {
@@ -109,18 +109,18 @@ Column {
 
                                     Row {
                                         anchors.fill: parent
-                                        anchors.leftMargin: 4
-                                        spacing: 8
+                                        anchors.leftMargin: Theme.gap
+                                        spacing: Theme.gapLarge
                                         IconImage {
                                             source: Theme.resolveAppIcon(modelData.app_id, "", "image-missing")
-                                            implicitSize: 20
+                                            implicitSize: Theme.iconBase
                                             anchors.verticalCenter: parent.verticalCenter
                                         }
                                         Text {
                                             text: modelData.title || "Unknown"
                                             color: Theme.fg
                                             anchors.verticalCenter: parent.verticalCenter
-                                            font.pixelSize: 12
+                                            font.pixelSize: Theme.fontSizeBase
                                             elide: Text.ElideRight
                                             width: 120
                                         }
@@ -139,14 +139,14 @@ Column {
 
                                 // Close button area
                                 Item {
-                                    width: 32
-                                    height: 32
+                                    width: Theme.menuItemHeight
+                                    height: Theme.menuItemHeight
                                     anchors.verticalCenter: parent.verticalCenter
 
                                     IconImage {
                                         anchors.centerIn: parent
                                         source: Quickshell.iconPath("window-close-symbolic")
-                                        implicitSize: 20
+                                        implicitSize: Theme.iconBase
                                         layer.enabled: true
                                         layer.effect: ColorOverlay {
                                             color: closeHover.hovered ? "#f38ba8" : Theme.capsule

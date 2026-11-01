@@ -1,9 +1,9 @@
 import QtQuick
 
 Rectangle {
-    implicitWidth: 32
-    implicitHeight: childrenRect.height + 8
-    radius: 6
+    implicitWidth: Theme.capsuleWidth
+    implicitHeight: childrenRect.height + Theme.gapLarge
+    radius: Theme.radiusCapsule
     color: Theme.bg
     border.color: Theme.capsule
     border.width: 2

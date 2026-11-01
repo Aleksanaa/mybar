@@ -11,12 +11,12 @@ MyCapsule {
     signal activated()
     signal dndToggleRequested()
 
-    implicitHeight: 32
+    implicitHeight: Theme.capsuleCompact
 
     IconImage {
         anchors.centerIn: parent
         source: Quickshell.iconPath(`notifications${notificationCapsuleRoot.dnd ? "-disabled" : ""}-symbolic`)
-        implicitSize: 20
+        implicitSize: Theme.iconBase
         layer.enabled: true
         layer.effect: ColorOverlay {
             color: "#b4befe"

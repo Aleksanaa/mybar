@@ -10,12 +10,12 @@ ColumnLayout {
     signal actionRequested(string action)
 
     MyCapsule {
-        implicitHeight: 42
+        implicitHeight: Theme.capsuleBase
         border.color: th1.pressed ? "#f38ba8" : Theme.capsule
         IconImage {
             anchors.centerIn: parent
             source: Quickshell.iconPath("window-close")
-            implicitSize: 32
+            implicitSize: Theme.iconLarge
             layer.enabled: true
             layer.effect: ColorOverlay {
                 color: "#f38ba8"
@@ -27,12 +27,12 @@ ColumnLayout {
         }
     }
     MyCapsule {
-        implicitHeight: 42
+        implicitHeight: Theme.capsuleBase
         border.color: th2.pressed ? "#f9e2af" : Theme.capsule
         IconImage {
             anchors.centerIn: parent
             source: Quickshell.iconPath("window-maximize")
-            implicitSize: 32
+            implicitSize: Theme.iconLarge
             layer.enabled: true
             layer.effect: ColorOverlay {
                 color: "#f9e2af"
@@ -44,12 +44,12 @@ ColumnLayout {
         }
     }
     MyCapsule {
-        implicitHeight: 42
+        implicitHeight: Theme.capsuleBase
         border.color: th3.pressed ? "#a6e3a1" : Theme.capsule
         IconImage {
             anchors.centerIn: parent
             source: Quickshell.iconPath("view-fullscreen")
-            implicitSize: 28
+            implicitSize: Theme.iconLarge
             layer.enabled: true
             layer.effect: ColorOverlay {
                 color: "#a6e3a1"
@@ -61,12 +61,12 @@ ColumnLayout {
         }
     }
     MyCapsule {
-        implicitHeight: 42
+        implicitHeight: Theme.capsuleBase
         border.color: th4.pressed ? "#94e2d5" : Theme.capsule
         IconImage {
             anchors.centerIn: parent
             source: Quickshell.iconPath("hand-grab-symbolic")
-            implicitSize: 26
+            implicitSize: Theme.iconLarge
             layer.enabled: true
             layer.effect: ColorOverlay {
                 color: "#94e2d5"

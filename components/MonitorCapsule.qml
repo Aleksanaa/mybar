@@ -14,16 +14,16 @@ MyCapsule {
     Column {
         id: monitorColumn
         anchors.centerIn: parent
-        spacing: 4
+        spacing: Theme.gap
 
         Row {
             anchors.horizontalCenter: parent.horizontalCenter
-            spacing: 4
+            spacing: Theme.gap
 
             IconImage {
                 anchors.verticalCenter: parent.verticalCenter
                 source: Quickshell.iconPath("cpu-symbolic")
-                implicitSize: 14
+                implicitSize: Theme.iconSmall
                 layer.enabled: true
                 layer.effect: ColorOverlay {
                     color: Theme.accent
@@ -34,19 +34,19 @@ MyCapsule {
                 anchors.verticalCenter: parent.verticalCenter
                 progress: root.sysStats.cpu
                 vertical: true
-                implicitHeight: 20
-                implicitWidth: 6
+                implicitHeight: Theme.pillLength
+                implicitWidth: Theme.pillThickness
             }
         }
 
         Row {
             anchors.horizontalCenter: parent.horizontalCenter
-            spacing: 4
+            spacing: Theme.gap
 
             IconImage {
                 anchors.verticalCenter: parent.verticalCenter
                 source: Quickshell.iconPath("memory-symbolic")
-                implicitSize: 14
+                implicitSize: Theme.iconSmall
                 layer.enabled: true
                 layer.effect: ColorOverlay {
                     color: Theme.accent
@@ -57,19 +57,19 @@ MyCapsule {
                 anchors.verticalCenter: parent.verticalCenter
                 progress: root.sysStats.mem
                 vertical: true
-                implicitHeight: 20
-                implicitWidth: 6
+                implicitHeight: Theme.pillLength
+                implicitWidth: Theme.pillThickness
             }
         }
 
         Row {
             anchors.horizontalCenter: parent.horizontalCenter
-            spacing: 4
+            spacing: Theme.gap
 
             IconImage {
                 anchors.verticalCenter: parent.verticalCenter
                 source: Quickshell.iconPath("sensors-temperature-symbolic")
-                implicitSize: 14
+                implicitSize: Theme.iconSmall
                 layer.enabled: true
                 layer.effect: ColorOverlay {
                     color: Theme.accent
@@ -80,8 +80,8 @@ MyCapsule {
                 anchors.verticalCenter: parent.verticalCenter
                 progress: root.sysStats.temp
                 vertical: true
-                implicitHeight: 20
-                implicitWidth: 6
+                implicitHeight: Theme.pillLength
+                implicitWidth: Theme.pillThickness
             }
         }
     }

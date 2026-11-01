@@ -15,12 +15,12 @@ MyCapsule {
     Column {
         id: batteryColumn
         anchors.centerIn: parent
-        spacing: 4
+        spacing: Theme.gap
 
         Row {
             IconImage {
                 source: Quickshell.iconPath(`battery-${root.sysStats.bat.approx}${root.sysStats.bat.charging ? "-charging" : ""}-symbolic`)
-                implicitSize: 17
+                implicitSize: Theme.iconMedium
                 layer.enabled: true
                 layer.effect: ColorOverlay {
                     color: Theme.accent
@@ -29,7 +29,7 @@ MyCapsule {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.sysStats.bat.value
-                font.pixelSize: 10
+                font.pixelSize: Theme.fontSizeSmall
                 color: Theme.fg
                 font.bold: true
                 Layout.alignment: Qt.AlignHCenter
@@ -41,7 +41,7 @@ MyCapsule {
         IconImage {
             anchors.horizontalCenter: parent.horizontalCenter
             source: Quickshell.iconPath(`power-profile-${root.sysStats.power_profile}-symbolic`)
-            implicitSize: 17
+            implicitSize: Theme.iconMedium
             layer.enabled: true
             layer.effect: ColorOverlay {
                 color: Theme.accent
@@ -51,7 +51,7 @@ MyCapsule {
         IconImage {
             anchors.horizontalCenter: parent.horizontalCenter
             source: Quickshell.iconPath(`my-caffeine-${root.sysStats.swayidle.active ? "off" : "on"}-symbolic`)
-            implicitSize: 17
+            implicitSize: Theme.iconMedium
             layer.enabled: true
             layer.effect: ColorOverlay {
                 color: Theme.accent

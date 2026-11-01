@@ -13,12 +13,12 @@ MyCapsule {
     Column {
         id: clockColumn
         anchors.centerIn: parent
-        spacing: -10
+        spacing: Theme.clockLineSpacing
 
         Text {
             id: hours
             text: "00"
-            font.pixelSize: 24
+            font.pixelSize: Theme.fontSizeClock
             color: Theme.accent
             font.bold: true
             Layout.alignment: Qt.AlignHCenter
@@ -28,7 +28,7 @@ MyCapsule {
         Text {
             id: minutes
             text: "00"
-            font.pixelSize: 24
+            font.pixelSize: Theme.fontSizeClock
             color: Theme.fg
             font.bold: true
             Layout.alignment: Qt.AlignHCenter

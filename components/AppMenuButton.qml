@@ -15,7 +15,7 @@ IconImage {
     signal dismissed()
 
     source: Qt.resolvedUrl("../nix-snowflake-colours.svg")
-    implicitSize: 28
+    implicitSize: Theme.iconLarge
 
     TapHandler {
         onTapped: appMenuButtonRoot.activated()
@@ -28,7 +28,7 @@ IconImage {
         active: appMenuButtonRoot.active
 
         Column {
-            spacing: 4
+            spacing: Theme.gap
             Repeater {
                 model: [
                     {
@@ -63,21 +63,21 @@ IconImage {
                     }
                 ]
                 Rectangle {
-                    width: 200
-                    height: 32
+            width: Theme.menuItemWidth
+            height: Theme.menuItemHeight
                     color: itemHover.hovered ? Theme.border : "transparent"
-                    radius: 4
+                    radius: Theme.radiusSmall
                     Process {
                         id: itemRunner
                         command: modelData.cmd
                     }
                     Row {
                         anchors.fill: parent
-                        anchors.margins: 8
-                        spacing: 8
+                anchors.margins: Theme.gapLarge
+                spacing: Theme.gapLarge
                         IconImage {
                             source: Quickshell.iconPath(modelData.icon)
-                            implicitSize: 20
+                            implicitSize: Theme.iconBase
                             anchors.verticalCenter: parent.verticalCenter
                             layer.enabled: true
                             layer.effect: ColorOverlay {
@@ -88,7 +88,7 @@ IconImage {
                             text: modelData.text
                             color: Theme.fg
                             anchors.verticalCenter: parent.verticalCenter
-                            font.pixelSize: 14
+                            font.pixelSize: Theme.fontSizeMedium
                         }
                     }
 

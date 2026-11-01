@@ -196,7 +196,7 @@ ShellRoot {
 
         color: "transparent"
 
-        implicitWidth: 44
+        implicitWidth: Theme.barWidth
 
         exclusionMode: ExclusionMode.Exclusive
 
@@ -254,7 +254,7 @@ ShellRoot {
             ColumnLayout {
                 anchors.top: parent.top
                 anchors.horizontalCenter: parent.horizontalCenter
-                anchors.topMargin: 8
+                anchors.topMargin: Theme.margin
                 AppMenuButton {
                     id: nixLogo
                     Layout.alignment: Qt.AlignHCenter
@@ -277,10 +277,10 @@ ShellRoot {
                 }
 
                 Rectangle {
-                    Layout.preferredWidth: 6
+                    Layout.preferredWidth: Theme.pillThickness
                     Layout.fillHeight: true
                     color: "#33FFFFFF" // 20% transparent white track
-                    radius: 3
+                    radius: Theme.pillThickness / 2
 
                     Rectangle {
                         anchors.bottom: parent.bottom
@@ -320,7 +320,7 @@ ShellRoot {
             ColumnLayout {
                 anchors.bottom: parent.bottom
                 anchors.horizontalCenter: parent.horizontalCenter
-                anchors.bottomMargin: 8
+                anchors.bottomMargin: Theme.margin
 
                 NotificationCapsule {
                     id: notificationCapsule

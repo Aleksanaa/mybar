@@ -9,7 +9,7 @@ MyCapsule {
     property bool active: false
     signal activated()
 
-    implicitHeight: 40
+    implicitHeight: Theme.capsuleBase
 
     Column {
         anchors.centerIn: parent
@@ -19,7 +19,7 @@ MyCapsule {
 
             IconImage {
                 anchors.verticalCenter: parent.verticalCenter
-                implicitSize: 8
+                implicitSize: Theme.iconTiny
                 source: Quickshell.iconPath("go-up-symbolic")
                 layer.enabled: true
                 layer.effect: ColorOverlay {
@@ -28,18 +28,18 @@ MyCapsule {
             }
 
             Column {
-                spacing: -4
+                spacing: Theme.gapOverlap
 
                 Text {
                     text: root.sysStats.net.up
-                    font.pixelSize: 8
+                    font.pixelSize: Theme.fontSizeTiny
                     color: Theme.fg
                     font.bold: true
                     font.family: Theme.globalFont
                 }
                 Text {
                     text: root.sysStats.net.up_unit
-                    font.pixelSize: 8
+                    font.pixelSize: Theme.fontSizeTiny
                     color: Theme.fg
                     font.bold: true
                     font.family: Theme.globalFont
@@ -52,7 +52,7 @@ MyCapsule {
 
             IconImage {
                 anchors.verticalCenter: parent.verticalCenter
-                implicitSize: 8
+                implicitSize: Theme.iconTiny
                 source: Quickshell.iconPath("go-down-symbolic")
                 layer.enabled: true
                 layer.effect: ColorOverlay {
@@ -61,18 +61,18 @@ MyCapsule {
             }
 
             Column {
-                spacing: -4
+                spacing: Theme.gapOverlap
 
                 Text {
                     text: root.sysStats.net.down
-                    font.pixelSize: 8
+                    font.pixelSize: Theme.fontSizeTiny
                     color: Theme.fg
                     font.bold: true
                     font.family: Theme.globalFont
                 }
                 Text {
                     text: root.sysStats.net.down_unit
-                    font.pixelSize: 8
+                    font.pixelSize: Theme.fontSizeTiny
                     color: Theme.fg
                     font.bold: true
                     font.family: Theme.globalFont

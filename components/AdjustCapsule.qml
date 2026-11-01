@@ -14,16 +14,16 @@ MyCapsule {
     Column {
         id: adjustColumn
         anchors.centerIn: parent
-        spacing: 4
+        spacing: Theme.gap
 
         Row {
             anchors.horizontalCenter: parent.horizontalCenter
-            spacing: 4
+            spacing: Theme.gap
 
             IconImage {
                 anchors.verticalCenter: parent.verticalCenter
                 source: Quickshell.iconPath(`brightness-${root.sysStats.brightness.approx}-symbolic`)
-                implicitSize: 14
+                implicitSize: Theme.iconSmall
                 layer.enabled: true
                 layer.effect: ColorOverlay {
                     color: Theme.accent
@@ -34,19 +34,19 @@ MyCapsule {
                 anchors.verticalCenter: parent.verticalCenter
                 progress: root.sysStats.brightness.value
                 vertical: true
-                implicitHeight: 20
-                implicitWidth: 6
+                implicitHeight: Theme.pillLength
+                implicitWidth: Theme.pillThickness
             }
         }
 
         Row {
             anchors.horizontalCenter: parent.horizontalCenter
-            spacing: 4
+            spacing: Theme.gap
 
             IconImage {
                 anchors.verticalCenter: parent.verticalCenter
                 source: Quickshell.iconPath(`audio-volume-${root.sysStats.volume.approx}-symbolic`)
-                implicitSize: 14
+                implicitSize: Theme.iconSmall
                 layer.enabled: true
                 layer.effect: ColorOverlay {
                     color: Theme.accent
@@ -57,8 +57,8 @@ MyCapsule {
                 anchors.verticalCenter: parent.verticalCenter
                 progress: root.sysStats.volume.value
                 vertical: true
-                implicitHeight: 20
-                implicitWidth: 6
+                implicitHeight: Theme.pillLength
+                implicitWidth: Theme.pillThickness
             }
         }
     }
