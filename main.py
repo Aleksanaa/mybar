@@ -6,22 +6,9 @@ import json
 import threading
 
 from src.actions import ACTION_HANDLERS
+from src.monitors.workers import THREAD_WORKERS
 from src.tasks import LONG_RUNNING_TASKS
 from src.utils import write_json
-
-# Import monitors to register tasks
-import src.monitors.net_monitor  # noqa: F401
-import src.monitors.system_monitor  # noqa: F401
-import src.monitors.audio_visualizer  # noqa: F401
-import src.monitors.niri_monitor  # noqa: F401
-
-from src.monitors.power_profile_monitor import power_profiles_dbus_worker
-from src.monitors.swayidle_monitor import swayidle_dbus_worker
-from src.monitors.brightness_monitor import brightness_thread_worker
-from src.monitors.volume_monitor import volume_thread_worker
-from src.monitors.upower_monitor import upower_dbus_worker
-from src.monitors.mpris_monitor import mpris_thread_worker
-from src.monitors.notification_monitor import notification_thread_worker
 
 
 async def read_stdin(reader, writer):
@@ -63,18 +50,7 @@ async def main():
     )
     writer = asyncio.StreamWriter(writer_transport, writer_protocol, reader, loop)
 
-    # Worker threads to start
-    workers = [
-        power_profiles_dbus_worker,
-        swayidle_dbus_worker,
-        upower_dbus_worker,
-        brightness_thread_worker,
-        volume_thread_worker,
-        mpris_thread_worker,
-        notification_thread_worker,
-    ]
-
-    for worker in workers:
+    for worker in THREAD_WORKERS:
         threading.Thread(target=worker, args=(loop, writer), daemon=True).start()
 
     # Start long-running tasks from the registry
