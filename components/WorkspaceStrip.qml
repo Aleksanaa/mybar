@@ -59,6 +59,12 @@ Column {
             id: wsCapsule
             height: modelData.is_focused ? Theme.workspaceActive : Theme.workspaceInactive
             border.width: modelData.is_focused ? 2 : 0
+            Behavior on height {
+                NumberAnimation {
+                    duration: 150
+                    easing.type: Easing.OutCubic
+                }
+            }
             Text {
                 text: modelData.idx
                 anchors.centerIn: parent

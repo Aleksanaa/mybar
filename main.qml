@@ -251,6 +251,62 @@ ShellRoot {
             border.color: Theme.border
             border.width: 1
 
+            WheelHandler {
+                id: workspaceWheel
+                acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+
+                property real accumulated: 0
+                property double lastActionAt: 0
+
+                onWheel: event => {
+                    const now = Date.now();
+                    if (now - lastActionAt < Theme.wheelCooldown)
+                        return;
+
+                    const hasAngle = event.angleDelta.y !== 0;
+                    const delta = hasAngle ? event.angleDelta.y : event.pixelDelta.y;
+                    const step = hasAngle ? Theme.wheelStep : Theme.wheelPixelStep;
+
+                    accumulated += delta;
+                    if (Math.abs(accumulated) < step)
+                        return;
+
+                    root.writeOutput({
+                        "action": accumulated > 0 ? "focus-workspace-up" : "focus-workspace-down"
+                    });
+                    accumulated = 0;
+                    lastActionAt = now;
+                }
+            }
+
+            DragHandler {
+                id: workspaceSwipe
+                property real lastTriggerY: 0
+
+                grabPermissions: PointerHandler.CanTakeOverFromAnything
+                xAxis.enabled: false
+                yAxis.enabled: true
+
+                onActiveChanged: {
+                    if (active)
+                        lastTriggerY = 0;
+                }
+
+                onTranslationChanged: {
+                    if (!active)
+                        return;
+
+                    const delta = translation.y - lastTriggerY;
+                    if (Math.abs(delta) < Theme.swipeThreshold)
+                        return;
+
+                    root.writeOutput({
+                        "action": delta < 0 ? "focus-workspace-down" : "focus-workspace-up"
+                    });
+                    lastTriggerY = translation.y;
+                }
+            }
+
             ColumnLayout {
                 anchors.top: parent.top
                 anchors.horizontalCenter: parent.horizontalCenter

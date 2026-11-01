@@ -54,6 +54,12 @@ QtObject {
     readonly property int fontSizeClock: 24
     readonly property int clockLineSpacing: -10
 
+    // Scroll input
+    readonly property int swipeThreshold: 80
+    readonly property int wheelStep: 120
+    readonly property int wheelPixelStep: 60
+    readonly property int wheelCooldown: 250
+
     // Helper to resolve application icons with normalization and fallback
     function resolveAppIcon(iconName, appName, fallback) {
         if (iconName && iconName !== "") {

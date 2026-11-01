@@ -33,6 +33,18 @@ async def handle_focus_workspace(data, writer):
         )
 
 
+@action_handler("focus-workspace-up")
+async def handle_focus_workspace_up(data, writer):
+    """Focuses the workspace above."""
+    await niri_conn.send({"Action": {"FocusWorkspaceUp": {}}})
+
+
+@action_handler("focus-workspace-down")
+async def handle_focus_workspace_down(data, writer):
+    """Focuses the workspace below."""
+    await niri_conn.send({"Action": {"FocusWorkspaceDown": {}}})
+
+
 @action_handler("focus-window")
 async def handle_focus_window(data, writer):
     """Focuses a window by its ID."""
